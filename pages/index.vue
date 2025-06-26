@@ -49,9 +49,6 @@ const convertDateToEpoch = (dateString) => {
 }
 </script>
 <template>
-  <div class="absolute top-4 right-4 z-50">
-    <LanguageToggle />
-  </div>
   <div
     class="min-h-screen bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b] text-white px-4 py-12 flex flex-col items-center justify-center">
     <div
