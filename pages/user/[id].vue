@@ -39,15 +39,12 @@ onMounted(async () => {
 
 <template>
   <div class="absolute top-4 right-4 z-50">
-      <LanguageToggle />
-    </div>
+    <LanguageToggle />
+  </div>
   <div
-    class="min-h-screen bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b] text-white p-6 flex flex-col items-center"
-  >
-    <NuxtLink
-      to="/users"
-      class="text-indigo-300 hover:text-white hover:underline mb-8 text-sm sm:text-base font-medium transition"
-    >
+    class="min-h-screen bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b] text-white p-6 flex flex-col items-center">
+    <NuxtLink to="/users"
+      class="text-indigo-300 hover:text-white hover:underline mb-8 text-sm sm:text-base font-medium transition">
       {{ $t('backToUserList') }}
     </NuxtLink>
 
@@ -58,11 +55,8 @@ onMounted(async () => {
       {{ $t('error') }} {{ error }}
     </div>
 
-    <div
-      v-else
-      ref="userCard"
-      class="w-full max-w-2xl bg-[#1f2235] rounded-2xl shadow-2xl border border-[#2f3250] overflow-hidden transition hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]"
-    >
+    <div v-else ref="userCard"
+      class="w-full max-w-2xl bg-[#1f2235] rounded-2xl shadow-2xl border border-[#2f3250] overflow-hidden transition hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
       <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 p-6 text-white">
         <h1 class="text-3xl font-bold">{{ user.name }}</h1>
         <p class="text-sm opacity-90">Username: {{ user.username }}</p>
@@ -73,11 +67,7 @@ onMounted(async () => {
         <p><span class="font-semibold">{{ $t('phone') }}: </span> {{ user.phone }}</p>
         <p>
           <span class="font-semibold">{{ $t('website') }}: </span>
-          <a
-            :href="`http://${user.website}`"
-            target="_blank"
-            class="text-indigo-300 hover:underline"
-          >
+          <a :href="`http://${user.website}`" target="_blank" class="text-indigo-300 hover:underline">
             {{ user.website }}
           </a>
         </p>

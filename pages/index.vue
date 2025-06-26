@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { gsap } from 'gsap'
 
 const epoch = ref('')
 const dateInput = ref('')
@@ -12,8 +13,16 @@ onMounted(() => {
   currentEpoch.value = Math.floor(Date.now() / 1000)
   setInterval(() => {
     currentEpoch.value = Math.floor(Date.now() / 1000)
-  }, 1000)
+  }, 1000),
+
+    gsap.from('.card-container', {
+      y: 50,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'power3.out'
+    })
 })
+
 
 const toggleLanguage = () => {
   locale.value = locale.value === 'it' ? 'en' : 'it'
@@ -38,13 +47,11 @@ const convertDateToEpoch = (dateString) => {
   const date = new Date(dateString)
   return Math.floor(date.getTime() / 1000)
 }
-
 </script>
 <template>
   <div
-    class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-indigo-200 flex flex-col items-center justify-center px-4 py-12"
-  >
-    <div class="max-w-4xl w-full bg-gray-850 bg-opacity-70 backdrop-blur-lg rounded-2xl shadow-2xl p-10">
+    class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-indigo-200 flex flex-col items-center justify-center px-4 py-12">
+    <div class="card-container max-w-4xl w-full bg-gray-850 bg-opacity-70 backdrop-blur-lg rounded-2xl shadow-2xl p-10">
       <header class="flex flex-row justify-between items-center mb-10 gap-4">
         <h1 class="text-lg sm:text-4xl font-extrabold text-indigo-100 select-none">
           {{ $t('title') }}
@@ -65,12 +72,8 @@ const convertDateToEpoch = (dateString) => {
           <label class="block text-indigo-200 text-sm font-bold mb-2">
             {{ $t('enterTimestamp') }}
           </label>
-          <input
-            type="number"
-            v-model="epoch"
-            :placeholder="$t('timestampPlaceholder')"
-            class="border rounded w-full py-2 px-3 text-indigo-200 placeholder-indigo-400 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-transparent"
-          />
+          <input type="number" v-model="epoch" :placeholder="$t('timestampPlaceholder')"
+            class="border rounded w-full py-2 px-3 text-indigo-200 placeholder-indigo-400 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-transparent" />
           <p v-if="epoch" class="mt-2 text-indigo-300">
             {{ $t('convertedDate') }} {{ convertEpochToDate(epoch) }}
           </p>
@@ -85,11 +88,8 @@ const convertDateToEpoch = (dateString) => {
           <label class="block text-indigo-200 text-sm font-bold mb-2">
             {{ $t('enterDate') }}
           </label>
-          <input
-            type="datetime-local"
-            v-model="dateInput"
-            class="border rounded w-full py-2 px-3 text-indigo-200 placeholder-indigo-400 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-transparent"
-          />
+          <input type="datetime-local" v-model="dateInput"
+            class="border rounded w-full py-2 px-3 text-indigo-200 placeholder-indigo-400 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-transparent" />
           <p v-if="dateInput" class="mt-2 text-indigo-300">
             {{ $t('convertedTimestamp') }} {{ convertDateToEpoch(dateInput) }}
           </p>
