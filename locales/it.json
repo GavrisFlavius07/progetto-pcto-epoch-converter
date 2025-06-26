@@ -19,5 +19,7 @@
   "address": "Indirizzo",
   "city": "Città",
   "goToUserList": "Vai alla lista utenti",
-  "goToConverter": "Vai al convertitore"
+  "goToConverter": "Vai al convertitore",
+  "error1": " Inserisci un timestamp valido",
+  "error2": " Inserisci una data valida"
 }

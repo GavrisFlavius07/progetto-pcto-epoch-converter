@@ -70,7 +70,8 @@ import { useI18n } from 'vue-i18n'
 const epoch = ref('')
 const dateInput = ref('')
 const currentEpoch = ref('')
-const { locale } = useI18n()
+const { t, locale } = useI18n()
+
 
 onMounted(() => {
   currentEpoch.value = Math.floor(Date.now() / 1000)
@@ -85,7 +86,7 @@ const toggleLanguage = () => {
 
 const convertEpochToDate = (timestamp) => {
   const ts = Number(timestamp)
-  if (!ts || ts < 0 || isNaN(ts)) return ''
+  if (!ts || ts < 0 || isNaN(ts)) return t('error1')
   const date = new Date(ts * 1000)
   return date.toLocaleString(locale.value === 'en' ? 'en-US' : 'it-IT', {
     day: '2-digit',
@@ -98,7 +99,7 @@ const convertEpochToDate = (timestamp) => {
 }
 
 const convertDateToEpoch = (dateString) => {
-  if (!dateString) return ''
+  if (!dateString) return t('error2')
   const date = new Date(dateString)
   return Math.floor(date.getTime() / 1000)
 }
