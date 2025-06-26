@@ -49,9 +49,13 @@ const convertDateToEpoch = (dateString) => {
 }
 </script>
 <template>
+  <div class="absolute top-4 right-4 z-50">
+    <LanguageToggle />
+  </div>
   <div
-    class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-indigo-200 flex flex-col items-center justify-center px-4 py-12">
-    <div class="card-container max-w-4xl w-full bg-gray-850 bg-opacity-70 backdrop-blur-lg rounded-2xl shadow-2xl p-10">
+    class="min-h-screen bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b] text-white px-4 py-12 flex flex-col items-center justify-center">
+    <div
+      class="card-container max-w-4xl w-full bg-[#1f2235] rounded-2xl shadow-2xl border border-[#2f3250] p-10 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] transition">
       <header class="flex flex-row justify-between items-center mb-10 gap-4">
         <h1 class="text-lg sm:text-4xl font-extrabold text-indigo-100 select-none">
           {{ $t('title') }}
@@ -98,7 +102,7 @@ const convertDateToEpoch = (dateString) => {
 
       <footer class="mt-10 text-center text-sm text-indigo-400">
         <NuxtLink to="/users" class="hover:underline hover:text-white transition">
-          👥 {{ $t('goToUserList') }}
+          {{ $t('goToUserList') }}
         </NuxtLink>
       </footer>
     </div>

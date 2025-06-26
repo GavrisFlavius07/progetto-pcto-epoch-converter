@@ -57,7 +57,7 @@ onMounted(async () => {
 
     <div v-else ref="userCard"
       class="w-full max-w-2xl bg-[#1f2235] rounded-2xl shadow-2xl border border-[#2f3250] overflow-hidden transition hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
-      <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 p-6 text-white">
+      <div class="bg-gradient-to-r from-[#193650] via-black-700 to-[#000066] p-6 text-white">
         <h1 class="text-3xl font-bold">{{ user.name }}</h1>
         <p class="text-sm opacity-90">Username: {{ user.username }}</p>
       </div>

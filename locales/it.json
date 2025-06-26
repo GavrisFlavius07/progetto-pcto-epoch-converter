@@ -4,7 +4,7 @@
   "epochToDate": "Da Timestamp a Data",
   "dateToEpoch": "Da Data a Timestamp",
   "enterTimestamp": "Inserisci un timestamp",
-  "timestampPlaceholder": "1697059200",
+  "timestampPlaceholder": "Inserire qua il timestamp",
   "convertedDate": "Data:",
   "enterDate": "Inserisci una data",
   "convertedTimestamp": "Timestamp:",
