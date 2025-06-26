@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Testo dentro gli input, textarea, select */
+input,
+textarea,
+select {
+  color: #dbeafe; /* text-indigo-200 */
+  background-color: transparent;
+  border: 1px solid #4c51bf; /* border-indigo-700 */
+}
+
+/* Placeholder chiaro */
+input::placeholder,
+textarea::placeholder {
+  color: #dbeafe; /* text-indigo-400 */
+  opacity: 60%;
+}
+
+/* Label e helper text */
+label,
+.input-label,
+.input-helper-text {
+  color: #dbeafe; /* text-indigo-200 */
+  opacity: 60%;
+}
+
+/* Date/time inputs - testo chiaro */
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+  color: #dbeafe;
+  opacity: 60%;
+  background-color: transparent;
+  border: 1px solid #4c51bf;
+}
+
+/* Calendar icon inversion for dark bg */
+input[type="date"],
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+}
+
+/* Custom background color */
+.bg-gray-850 {
+  background-color: #1c1c28;
+}

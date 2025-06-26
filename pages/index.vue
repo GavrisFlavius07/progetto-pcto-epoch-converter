@@ -1,0 +1,105 @@
+<template>
+  <div
+    class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-indigo-200 flex flex-col items-center justify-center px-4 py-12"
+  >
+    <div class="max-w-4xl w-full bg-gray-850 bg-opacity-70 backdrop-blur-lg rounded-2xl shadow-2xl p-10">
+      <header class="flex flex-row justify-between items-center mb-10 gap-4">
+        <h1 class="text-lg sm:text-4xl font-extrabold text-indigo-100 select-none">
+          {{ $t('title') }}
+        </h1>
+        <LanguageToggle />
+      </header>
+
+      <p class="text-center text-indigo-100 text-lg mb-10 select-text">
+        {{ $t('currentTimestamp') }}:
+        <span class="font-mono font-semibold text-indigo-400">{{ currentEpoch }}</span>
+      </p>
+
+      <section class="mb-14">
+        <h2 class="text-lg sm:text-3xl font-semibold mb-6 border-b border-indigo-600 pb-2 text-indigo-100">
+          {{ $t('epochToDate') }}
+        </h2>
+        <div class="mb-4 w-full max-w-lg">
+          <label class="block text-indigo-200 text-sm font-bold mb-2">
+            {{ $t('enterTimestamp') }}
+          </label>
+          <input
+            type="number"
+            v-model="epoch"
+            :placeholder="$t('timestampPlaceholder')"
+            class="border rounded w-full py-2 px-3 text-indigo-200 placeholder-indigo-400 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-transparent"
+          />
+          <p v-if="epoch" class="mt-2 text-indigo-300">
+            {{ $t('convertedDate') }} {{ convertEpochToDate(epoch) }}
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-lg sm:text-3xl font-semibold mb-6 border-b border-indigo-600 pb-2 text-indigo-100">
+          {{ $t('dateToEpoch') }}
+        </h2>
+        <div class="mb-4 w-full max-w-lg">
+          <label class="block text-indigo-200 text-sm font-bold mb-2">
+            {{ $t('enterDate') }}
+          </label>
+          <input
+            type="datetime-local"
+            v-model="dateInput"
+            class="border rounded w-full py-2 px-3 text-indigo-200 placeholder-indigo-400 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-transparent"
+          />
+          <p v-if="dateInput" class="mt-2 text-indigo-300">
+            {{ $t('convertedTimestamp') }} {{ convertDateToEpoch(dateInput) }}
+          </p>
+        </div>
+      </section>
+
+      <footer class="mt-10 text-center text-sm text-indigo-400">
+        <NuxtLink to="/users" class="hover:underline hover:text-white transition">
+          👥 {{ $t('goToUserList') }}
+        </NuxtLink>
+      </footer>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const epoch = ref('')
+const dateInput = ref('')
+const currentEpoch = ref('')
+const { locale } = useI18n()
+
+onMounted(() => {
+  currentEpoch.value = Math.floor(Date.now() / 1000)
+  setInterval(() => {
+    currentEpoch.value = Math.floor(Date.now() / 1000)
+  }, 1000)
+})
+
+const toggleLanguage = () => {
+  locale.value = locale.value === 'it' ? 'en' : 'it'
+}
+
+const convertEpochToDate = (timestamp) => {
+  const ts = Number(timestamp)
+  if (!ts || ts < 0 || isNaN(ts)) return ''
+  const date = new Date(ts * 1000)
+  return date.toLocaleString(locale.value === 'en' ? 'en-US' : 'it-IT', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+}
+
+const convertDateToEpoch = (dateString) => {
+  if (!dateString) return ''
+  const date = new Date(dateString)
+  return Math.floor(date.getTime() / 1000)
+}
+</script>

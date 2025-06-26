@@ -1,0 +1,23 @@
+{
+  "title": "Timestamp Converter",
+  "currentTimestamp": "Current Timestamp",
+  "epochToDate": "From Timestamp to Date",
+  "dateToEpoch": "From Date to Timestamp",
+  "enterTimestamp": "Enter a timestamp",
+  "timestampPlaceholder": "1697059200",
+  "convertedDate": "Date:",
+  "enterDate": "Enter a date",
+  "convertedTimestamp": "Timestamp:",
+  "backToUserList": "← Back to user list",
+  "userListTitle": "👥 User List",
+  "loading": "⏳ Loading...",
+  "error": "❌ Error:",
+  "email": "Email",
+  "phone": "Phone",
+  "website": "Website",
+  "company": "Company",
+  "address": "Address",
+  "city": "City",
+  "goToUserList": "Go to user list",
+  "goToConverter": "Go to converter"
+}
