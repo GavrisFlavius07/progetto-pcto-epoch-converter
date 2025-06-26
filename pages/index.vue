@@ -1,3 +1,45 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const epoch = ref('')
+const dateInput = ref('')
+const currentEpoch = ref('')
+const { t, locale } = useI18n()
+
+
+onMounted(() => {
+  currentEpoch.value = Math.floor(Date.now() / 1000)
+  setInterval(() => {
+    currentEpoch.value = Math.floor(Date.now() / 1000)
+  }, 1000)
+})
+
+const toggleLanguage = () => {
+  locale.value = locale.value === 'it' ? 'en' : 'it'
+}
+
+const convertEpochToDate = (timestamp) => {
+  const ts = Number(timestamp)
+  if (!ts || ts < 0 || isNaN(ts)) return t('error1')
+  const date = new Date(ts * 1000)
+  return date.toLocaleString(locale.value === 'en' ? 'en-US' : 'it-IT', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+}
+
+const convertDateToEpoch = (dateString) => {
+  if (!dateString) return t('error2')
+  const date = new Date(dateString)
+  return Math.floor(date.getTime() / 1000)
+}
+
+</script>
 <template>
   <div
     class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-indigo-200 flex flex-col items-center justify-center px-4 py-12"
@@ -62,45 +104,3 @@
     </div>
   </div>
 </template>
-
-<script setup>
-import { ref, onMounted } from 'vue'
-import { useI18n } from 'vue-i18n'
-
-const epoch = ref('')
-const dateInput = ref('')
-const currentEpoch = ref('')
-const { t, locale } = useI18n()
-
-
-onMounted(() => {
-  currentEpoch.value = Math.floor(Date.now() / 1000)
-  setInterval(() => {
-    currentEpoch.value = Math.floor(Date.now() / 1000)
-  }, 1000)
-})
-
-const toggleLanguage = () => {
-  locale.value = locale.value === 'it' ? 'en' : 'it'
-}
-
-const convertEpochToDate = (timestamp) => {
-  const ts = Number(timestamp)
-  if (!ts || ts < 0 || isNaN(ts)) return t('error1')
-  const date = new Date(ts * 1000)
-  return date.toLocaleString(locale.value === 'en' ? 'en-US' : 'it-IT', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  })
-}
-
-const convertDateToEpoch = (dateString) => {
-  if (!dateString) return t('error2')
-  const date = new Date(dateString)
-  return Math.floor(date.getTime() / 1000)
-}
-</script>
