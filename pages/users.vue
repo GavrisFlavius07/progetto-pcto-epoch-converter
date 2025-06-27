@@ -3,6 +3,8 @@ import { ref, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { gsap } from 'gsap'
 import LanguageToggle from '@/components/LanguageToggle.vue'
+import UserCard from '@/components/UserCard.vue'
+
 
 const { t } = useI18n()
 const users = ref([])
@@ -11,6 +13,10 @@ const error = ref(null)
 const userList = ref(null)
 const container = ref(null)
 const title = ref(null)
+
+definePageMeta({
+  layout: false  
+})
 
 onMounted(async () => {
   try {
@@ -44,10 +50,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="absolute top-4 right-4 z-50">
-    <LanguageToggle />
-  </div>
-  <div class=" bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b]">  
+<div class="fixed top-4 right-4 z-50">
+      <LanguageToggle />
+    </div>
+  <div class=" bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b]">
     <div ref="container"
       class="card-container min-h-screen bg-gradient-to-br from-[#0b0f2b] via-[#15193f] to-[#1e245b] text-white py-10 px-4 opacity-0 flex flex-col items-center">
       <h1 ref="title"
@@ -63,33 +69,13 @@ onMounted(async () => {
       </div>
 
       <div v-else ref="userList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        <NuxtLink v-for="user in users" :key="user.id"
-          class="user-card user-item bg-[#1f2235] text-white rounded-3xl border border-[#2f3250] shadow-md hover:shadow-xl transition-all duration-200 transform hover:scale-105 px-6 py-5 flex flex-col gap-2 opacity-0 translate-y-10"
-          :to="`/user/${user.id}`">
-          <div class="flex items-center gap-3 mb-3">
-            <div
-              class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 text-white flex items-center justify-center font-bold text-sm shadow">
-              {{ user.name.charAt(0) }}
-            </div>
-            <h2 class="text-lg font-semibold text-indigo-300 truncate">{{ user.name }}</h2>
-          </div>
-          <p class="text-sm text-indigo-200">
-            <span class="font-medium">{{ $t('email') }}: </span> {{ user.email }}
-          </p>
-          <p class="text-sm text-indigo-200">
-            <span class="font-medium">{{ $t('phone') }}: </span> {{ user.phone }}
-          </p>
-          <p class="text-sm text-indigo-200">
-            <span class="font-medium">{{ $t('city') }}: </span> {{ user.address.city }}
-          </p>
-        </NuxtLink>
+        <UserCard v-for="user in users" :key="user.id" :user="user" />
       </div>
-
-      <footer class="mt-12 text-center text-sm text-indigo-400">
-        <NuxtLink to="/" class="hover:underline hover:text-white transition">
+    </div>
+  </div>
+  <footer class="pt-5 pb-5 text-center text-sm text-indigo-400 bg-[#1f2235]" >
+        <NuxtLink to="/" class="hover:underline hover:text-white transition" >
           {{ $t('goToConverter') }}
         </NuxtLink>
-      </footer>
-    </div>
-    </div>
+    </footer>
 </template>

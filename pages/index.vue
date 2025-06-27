@@ -57,10 +57,9 @@ const convertDateToEpoch = (dateString) => {
         <h1 class="text-lg sm:text-4xl font-extrabold text-indigo-100 select-none">
           {{ $t('title') }}
         </h1>
-        <LanguageToggle />
       </header>
 
-      <p class="text-center text-indigo-100 text-lg mb-10 select-text">
+      <p class="text-start text-indigo-100 text-lg mb-10 select-text">
         {{ $t('currentTimestamp') }}:
         <span class="font-mono font-semibold text-indigo-400">{{ currentEpoch }}</span>
       </p>
@@ -96,12 +95,6 @@ const convertDateToEpoch = (dateString) => {
           </p>
         </div>
       </section>
-
-      <footer class="mt-10 text-center text-sm text-indigo-400">
-        <NuxtLink to="/users" class="hover:underline hover:text-white transition">
-          {{ $t('goToUserList') }}
-        </NuxtLink>
-      </footer>
     </div>
   </div>
 </template>
